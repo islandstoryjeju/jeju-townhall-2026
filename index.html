@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>제주, 내일을 바꾸는 타운홀 미팅 · 사전 등록·질문</title>
+<meta name="theme-color" content="#2b3f86">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="제주, 내일을 바꾸는 타운홀 미팅 · 사전 질문">
+<meta property="og:description" content="12월 4일(금) 15:00 제주관광공사 웰컴센터 웰컴홀 — 제주관광의 내일을 묻고 제안해 주세요.">
+<style>
+@font-face{font-family:P;src:url(P-Regular.woff2) format("woff2");font-weight:400}
+@font-face{font-family:P;src:url(P-SemiBold.woff2) format("woff2");font-weight:600}
+@font-face{font-family:P;src:url(P-ExtraBold.woff2) format("woff2");font-weight:800}
+@font-face{font-family:P;src:url(P-Black.woff2) format("woff2");font-weight:900}
+:root{--navy:#24367a;--ink:#1c2340;--gold:#ffd88a;--sun:#f4a76b;--line:#e3e6ef;--mute:#6b7189;--ok:#2f9e6b;--err:#d4483b}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:P,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:#2b3f86;-webkit-font-smoothing:antialiased;word-break:keep-all}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:url(bg_m.jpg) center top/cover}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px calc(28px + env(safe-area-inset-bottom))}
+/* 히어로 */
+.hero{color:#fff;padding:22px 4px 26px;position:relative}
+.slogan{display:block;height:20px;margin-left:auto}
+.kicker{color:var(--gold);font-weight:800;font-size:15px;margin-top:26px;letter-spacing:-.2px}
+.title{font-weight:900;font-size:34px;line-height:1.14;letter-spacing:-1.2px;margin-top:6px;text-shadow:0 2px 14px rgba(20,25,70,.35)}
+.title em{font-style:normal;color:var(--gold)}
+.sub{font-weight:600;font-size:16px;margin-top:12px;opacity:.95}
+.sub em{font-style:normal;color:#cfe8b9}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.meta span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+/* 카드 */
+.card{background:#fff;border-radius:22px;box-shadow:0 18px 50px rgba(15,20,60,.35);padding:22px 20px 22px;position:relative}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps i{flex:1;height:4px;border-radius:4px;background:var(--line);font-style:normal}
+.steps i.on{background:linear-gradient(90deg,var(--navy),#6b5fb5)}
+.stepno{font-size:12.5px;font-weight:800;color:#6b5fb5;letter-spacing:.3px}
+h2{font-size:22px;font-weight:800;letter-spacing:-.6px;margin:4px 0 4px}
+.desc{color:var(--mute);font-size:14.5px;line-height:1.5;margin-bottom:18px}
+label.f{display:block;font-weight:700;font-size:14px;margin:14px 0 7px}
+label.f b{color:var(--err);font-weight:800}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:17px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:14px 14px;background:#fafbfd;outline:none;transition:border .15s,background .15s}
+input:focus,textarea:focus{border-color:var(--navy);background:#fff}
+.bad{border-color:var(--err)!important}
+.hint{font-size:12.5px;color:var(--err);margin-top:6px;min-height:0}
+textarea{min-height:150px;resize:vertical;line-height:1.55}
+.count{text-align:right;font-size:12.5px;color:var(--mute);margin-top:6px}
+/* 동의 */
+.agree{margin-top:18px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.agree .row{display:flex;align-items:center;gap:10px;font-weight:700;font-size:14.5px;cursor:pointer}
+.agree input{width:22px;height:22px;accent-color:var(--navy);flex:none}
+.agree button{margin-left:auto;font:inherit;font-size:13px;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer}
+.terms{display:none;margin-top:10px;font-size:13px;color:#4a5070;line-height:1.6;background:#f5f6fa;border-radius:8px;padding:10px 12px}
+.terms.open{display:block}
+.terms dt{font-weight:700;float:left;width:68px}
+.terms dd{margin-left:68px}
+/* 분야 칩 */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:#3a4060;border-radius:999px;padding:9px 14px;cursor:pointer;transition:all .15s}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+/* 답변 여부 */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{font:inherit;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 12px;cursor:pointer;color:#3a4060;transition:all .15s}
+.opt b{display:block;font-size:15px;font-weight:800;color:var(--ink)}
+.opt span{display:block;font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.4}
+.opt.on{border-color:var(--navy);background:#f0f2fb;box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.on b{color:var(--navy)}
+/* 버튼 */
+.btn{display:block;width:100%;font:inherit;font-size:17px;font-weight:800;border:0;border-radius:14px;padding:16px;margin-top:22px;cursor:pointer;color:#fff;background:linear-gradient(100deg,#24367a,#5b4fa8 70%,#c9708a);box-shadow:0 8px 20px rgba(40,50,120,.3)}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none;margin-top:10px}
+.who{display:flex;align-items:center;gap:8px;background:#f3f4fa;border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:6px}
+.who b{font-weight:800}
+.who button{margin-left:auto;font:inherit;font-size:13px;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer}
+/* 완료 */
+.done{text-align:center;padding:8px 0 4px}
+.check{width:64px;height:64px;border-radius:50%;margin:6px auto 14px;background:linear-gradient(135deg,#ffd88a,#f4a76b);display:grid;place-items:center;font-size:32px;color:#fff;font-weight:900}
+.ticket{margin:18px 0 4px;border:1.5px dashed #c9cde0;border-radius:14px;padding:16px;text-align:left;font-size:14.5px;line-height:1.7}
+.ticket .no{font-size:13px;color:var(--mute)}
+.ticket .no b{font-size:22px;color:var(--navy);font-weight:900;letter-spacing:.5px;margin-left:6px}
+.ticket .q{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);color:#3a4060;white-space:pre-wrap}
+.tag{display:inline-block;background:#eef0fa;color:var(--navy);font-weight:700;font-size:12.5px;border-radius:6px;padding:2px 8px;margin-right:6px}
+.foot{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:26px;opacity:.95}
+.foot img{height:22px}
+.foot img+img{height:20px}
+.screen{display:none;animation:in .28s ease}
+.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.draft{position:fixed;left:10px;top:10px;z-index:9;background:#ff5a4e;color:#fff;font-size:11px;font-weight:800;border-radius:6px;padding:3px 7px;letter-spacing:.5px}
+/* 가로형(태블릿·PC) */
+@media (min-width:900px){
+  body::before{background:linear-gradient(90deg,rgba(28,36,90,.62),rgba(28,36,90,.25) 45%,rgba(28,36,90,0) 70%),url(bg_l.jpg) center/cover}
+  .wrap{max-width:1180px;display:grid;grid-template-columns:1.15fr 460px;gap:56px;align-items:center;min-height:100vh;padding:40px 48px}
+  .hero{padding:0}
+  .slogan{position:fixed;right:48px;top:34px;height:24px}
+  .kicker{font-size:18px;margin-top:0}
+  .title{font-size:58px;letter-spacing:-2px}
+  .sub{font-size:21px;margin-top:18px}
+  .meta{margin-top:26px}.meta span{font-size:15px;padding:8px 16px}
+  .foot{justify-content:flex-start;margin-top:40px}
+  .foot img{height:28px}.foot img+img{height:26px}
+  .card{padding:28px 28px 26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <img class="slogan" src="slogan.png" alt="도민과 함께! 미래를 만드는 제주">
+    <p class="kicker">민선9기 제주특별자치도</p>
+    <h1 class="title">제주관광<br>오늘의 제주에서<br><em>내일의 제주</em>를 찾다</h1>
+    <p class="sub">제주, <em>내일</em>을 바꾸는 타운홀 미팅</p>
+    <div class="meta"><span>12월 4일(금) 15:00</span><span>제주관광공사 웰컴센터 웰컴홀</span></div>
+    <div class="foot"><img src="jeju.png" alt="제주특별자치도"><img src="jto.png" alt="제주관광공사"></div>
+  </header>
+
+  <main class="card">
+    <div class="steps"><i id="s1" class="on"></i><i id="s2"></i><i id="s3"></i></div>
+
+    <!-- 1. 등록 -->
+    <section class="screen on" id="v1">
+      <p class="stepno">STEP 1 · 참석 등록</p>
+      <h2>참석자 등록</h2>
+      <p class="desc">이름과 휴대전화 번호를 입력해 주세요.<br>질문 답변·후속 안내 연락에만 사용합니다.</p>
+      <label class="f" for="nm">이름 <b>*</b></label>
+      <input type="text" id="nm" autocomplete="name" maxlength="20" placeholder="홍길동">
+      <p class="hint" id="nmH"></p>
+      <label class="f" for="ph">휴대전화 <b>*</b></label>
+      <input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
+      <p class="hint" id="phH"></p>
+      <div class="agree">
+        <label class="row"><input type="checkbox" id="ag"> 개인정보 수집·이용 동의 (필수)<button type="button" id="tg">보기</button></label>
+        <dl class="terms" id="terms">
+          <dt>수집 항목</dt><dd>이름, 휴대전화 번호</dd>
+          <dt>이용 목적</dt><dd>타운홀 미팅 참석 확인, 질문 접수 및 답변·결과 안내</dd>
+          <dt>보유 기간</dt><dd>행사 종료 후 1개월 이내 파기</dd>
+          <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 사전 질문 접수가 제한됩니다.</dd>
+        </dl>
+      </div>
+      <button class="btn" id="b1" disabled>등록하고 질문하기</button>
+    </section>
+
+    <!-- 2. 질문 -->
+    <section class="screen" id="v2">
+      <p class="stepno">STEP 2 · 질문 작성</p>
+      <h2>무엇을 묻고 싶으세요?</h2>
+      <div class="who"><span><b id="whoN"></b> 님</span><span id="whoP" style="color:var(--mute)"></span><button type="button" id="bEdit">수정</button></div>
+      <label class="f">질문 분야 <b>*</b></label>
+      <div class="chips" id="cats"></div>
+      <label class="f" for="qt">질문 내용 <b>*</b></label>
+      <textarea id="qt" maxlength="500" placeholder="제주관광의 내일을 위해 묻고 싶은 것, 제안하고 싶은 것을 자유롭게 적어 주세요."></textarea>
+      <p class="count"><span id="cnt">0</span> / 500</p>
+      <label class="f">답변을 원하시나요? <b>*</b></label>
+      <div class="seg" id="mode">
+        <button type="button" class="opt" data-v="answer"><b>답변을 원해요</b><span>현장 답변 또는 추후 연락으로 답을 드려요</span></button>
+        <button type="button" class="opt" data-v="opinion"><b>의견만 전달할게요</b><span>답변 없이 정책 의견으로 전달돼요</span></button>
+      </div>
+      <button class="btn" id="b2" disabled>질문 보내기</button>
+    </section>
+
+    <!-- 3. 완료 -->
+    <section class="screen" id="v3">
+      <div class="done">
+        <div class="check">✓</div>
+        <h2 id="dT">질문이 접수되었습니다</h2>
+        <p class="desc" id="dD" style="margin:6px 0 0"></p>
+      </div>
+      <div class="ticket">
+        <div class="no">접수번호<b id="tNo"></b></div>
+        <div><span class="tag" id="tCat"></span><span class="tag" id="tMode"></span><span id="tWho"></span></div>
+        <div class="q" id="tQ"></div>
+      </div>
+      <button class="btn" id="b3">질문 하나 더 하기</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const CATS=["숙박","여행업","음식·관광식당","관광스타트업","농어촌민박","생태관광","관광교통·접근성","마케팅·홍보","인력·일자리","규제·제도","기타"];
+const $=id=>document.getElementById(id);
+let me=null,cat=null,mode=null,seq=0;
+/* 저장소(Supabase) — 공개 키라 화면에 들어가도 안전. 비어 있으면 시연 모드(저장 안 됨) */
+const SB={url:"",key:""};
+const PREVIEW=!SB.url;
+async function api(fn,b){
+  const r=await fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"content-type":"application/json",apikey:SB.key,authorization:"Bearer "+SB.key},body:JSON.stringify(b)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const m=String(j.message||"");const e=new Error(/[가-힣]/.test(m)?m:"전송에 실패했습니다. 잠시 후 다시 시도해 주세요.");e.reset=/등록 정보/.test(m);throw e}
+  return j;
+}
+const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
+try{const s=JSON.parse(localStorage.getItem("th-join")||"{}");me=s.me||null;seq=s.seq||0}catch(e){}
+const store=()=>{try{localStorage.setItem("th-join",JSON.stringify({me,seq}))}catch(e){}};
+const go=n=>{[1,2,3].forEach(i=>{$("v"+i).classList.toggle("on",i===n);$("s"+i).classList.toggle("on",i<=n)});window.scrollTo({top:innerWidth<900?$("v"+n).closest(".card").offsetTop-12:0,behavior:"smooth"})};
+
+/* STEP 1 */
+const fmt=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)};
+const okN=()=>$("nm").value.trim().length>=2;
+const digits=()=>$("ph").value.replace(/\D/g,"");
+const okP=()=>/^01[016789]\d{7,8}$/.test(digits());
+const v1=()=>{$("b1").disabled=!(okN()&&okP()&&$("ag").checked)};
+/* 입력 중에는 값을 건드리지 않음(모바일 키보드 호환) — 판정만 하고, 포맷은 칸을 벗어날 때 */
+["input","keyup","change","paste"].forEach(ev=>$("ph").addEventListener(ev,()=>setTimeout(v1,0)));
+["input","keyup","change"].forEach(ev=>$("nm").addEventListener(ev,()=>setTimeout(v1,0)));$("ag").addEventListener("change",v1);
+$("nm").addEventListener("blur",()=>{const b=$("nm").value&&!okN();$("nm").classList.toggle("bad",b);$("nmH").textContent=b?"이름을 2자 이상 입력해 주세요.":""});
+$("ph").addEventListener("blur",()=>{if(okP())$("ph").value=fmt(digits());const b=$("ph").value&&!okP();$("ph").classList.toggle("bad",b);$("phH").textContent=b?"휴대전화 번호를 다시 확인해 주세요.":""});
+$("tg").onclick=e=>{e.preventDefault();$("terms").classList.toggle("open");$("tg").textContent=$("terms").classList.contains("open")?"닫기":"보기"};
+$("b1").onclick=async()=>{
+  const m={name:$("nm").value.trim(),phone:fmt(digits())};
+  busy($("b1"),true,"등록 중…");$("phH").textContent="";
+  try{if(!PREVIEW){m.rid=await api("th_join",{p_name:m.name,p_phone:m.phone,p_agree:true})}me=m;store();enter2()}
+  catch(e){$("phH").textContent=e.message}
+  busy($("b1"),false,"등록하고 질문하기");v1();
+};
+const mask=p=>{const d=p.replace(/\D/g,"");return d.slice(0,3)+"-****-"+d.slice(-4)};
+function enter2(){$("whoN").textContent=me.name;$("whoP").textContent=mask(me.phone);go(2);}
+$("bEdit").onclick=()=>{$("nm").value=me.name;$("ph").value=me.phone;$("ag").checked=true;v1();go(1)};
+
+/* STEP 2 */
+$("cats").innerHTML=CATS.map(c=>`<button type="button" class="chip">${c}</button>`).join("");
+$("cats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;[...$("cats").children].forEach(x=>x.classList.toggle("on",x===b));cat=b.textContent;v2()};
+const v2=()=>{const n=$("qt").value.trim().length;$("cnt").textContent=$("qt").value.length;$("b2").disabled=!(cat&&mode&&n>=5);$("b2").textContent=mode==="opinion"?"의견 보내기":"질문 보내기"};
+$("mode").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;[...$("mode").children].forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.v;v2()};
+$("qt").addEventListener("input",v2);
+$("b2").onclick=async()=>{
+  let no;busy($("b2"),true,"보내는 중…");
+  try{
+    if(PREVIEW){seq++;store();no="Q-"+String(seq).padStart(3,"0")}
+    else no=await api("th_ask",{p_rid:me.rid,p_cat:cat,p_mode:mode,p_text:$("qt").value.trim()});
+  }catch(e){busy($("b2"),false);v2();alert(e.message);if(e.reset){me=null;store();go(1)}return}
+  busy($("b2"),false);
+  const ans=mode==="answer";
+  $("dT").textContent=ans?"질문이 접수되었습니다":"의견이 전달되었습니다";
+  $("dD").innerHTML=ans?"현장에서 선정된 질문은 무대에서 소개되고,<br>그 밖의 질문은 남겨 주신 연락처로 답을 드립니다.":"보내 주신 의견은 제주관광 정책에 반영되도록<br>담당 부서에 전달됩니다.";
+  $("tMode").textContent=ans?"답변 희망":"의견 전달";
+  $("tNo").textContent=no;$("tCat").textContent=cat;$("tWho").textContent=me.name+" 님";$("tQ").textContent=$("qt").value.trim();
+  go(3);
+};
+
+/* STEP 3 */
+$("b3").onclick=()=>{$("qt").value="";cat=null;mode=null;[...$("cats").children,...$("mode").children].forEach(x=>x.classList.remove("on"));v2();enter2()};
+
+if(me&&(PREVIEW||me.rid)) enter2();
+</script>
+</body>
+</html>
