@@ -180,7 +180,7 @@ const CATS=["숙박","여행업","음식·관광식당","관광스타트업","�
 const $=id=>document.getElementById(id);
 let me=null,cat=null,mode=null,seq=0;
 /* 저장소(Supabase) — 공개 키라 화면에 들어가도 안전. 비어 있으면 시연 모드(저장 안 됨) */
-const SB={url:"",key:""};
+const SB={url:"https://lyomwsfokiphshidfkcp.supabase.co",key:"sb_publishable_HgvDJbZ9quPzy1TbvVX-NA_JDEIJszH"};
 const PREVIEW=!SB.url;
 async function api(fn,b){
   const r=await fetch(SB.url+"/rest/v1/rpc/"+fn,{method:"POST",headers:{"content-type":"application/json",apikey:SB.key,authorization:"Bearer "+SB.key},body:JSON.stringify(b)});
