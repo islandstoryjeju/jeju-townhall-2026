@@ -121,30 +121,56 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
     <section class="screen on" id="v1">
       <p class="stepno">STEP 1 · 참석 등록</p>
       <h2>참석자 등록</h2>
-      <p class="desc">이름과 휴대전화 번호를 입력해 주세요.<br>질문 답변·후속 안내 연락에만 사용합니다.</p>
+      <p class="desc">이름·휴대전화·직업군을 입력해 주세요.<br>참석 확인과 질문 답변 연락에만 사용합니다.</p>
       <label class="f" for="nm">이름 <b>*</b></label>
       <input type="text" id="nm" autocomplete="name" maxlength="20" placeholder="홍길동">
       <p class="hint" id="nmH"></p>
       <label class="f" for="ph">휴대전화 <b>*</b></label>
       <input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
       <p class="hint" id="phH"></p>
+      <label class="f">직업군 <b>*</b></label>
+      <div class="chips" id="jobs"></div>
       <div class="agree">
         <label class="row"><input type="checkbox" id="ag"> 개인정보 수집·이용 동의 (필수)<button type="button" id="tg">보기</button></label>
         <dl class="terms" id="terms">
-          <dt>수집 항목</dt><dd>이름, 휴대전화 번호</dd>
+          <dt>수집 항목</dt><dd>이름, 휴대전화 번호, 직업군</dd>
           <dt>이용 목적</dt><dd>타운홀 미팅 참석 확인, 질문 접수 및 답변·결과 안내</dd>
           <dt>보유 기간</dt><dd>행사 종료 후 1개월 이내 파기</dd>
-          <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 사전 질문 접수가 제한됩니다.</dd>
+          <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 사전 등록이 제한됩니다.</dd>
         </dl>
       </div>
-      <button class="btn" id="b1" disabled>등록하고 질문하기</button>
+      <p class="hint" id="b1H"></p>
+      <button class="btn" id="b1" disabled>등록하기</button>
     </section>
 
-    <!-- 2. 질문 -->
+    <!-- 2. 등록 완료 · 선택 -->
     <section class="screen" id="v2">
+      <div class="done">
+        <div class="check">✓</div>
+        <h2>등록이 완료되었습니다</h2>
+        <p class="desc" style="margin:6px 0 0"><b id="cN"></b> 님, 12월 4일(금) 15:00<br>제주관광공사 웰컴센터 웰컴홀에서 만나요.</p>
+      </div>
+      <div class="who" style="margin-top:16px"><span id="cJ" class="tag"></span><span id="cP" style="color:var(--mute)"></span><button type="button" id="bEdit">수정</button></div>
+      <div id="askBox">
+        <p class="desc" style="margin:14px 0 0;text-align:center">타운홀 미팅에서 묻고 싶은 것이 있으신가요?<br><span style="font-size:13px">질문은 한 분당 1개만 받습니다.</span></p>
+        <button class="btn" id="bGoQ">질문하러 가기</button>
+        <button class="btn ghost" id="bOnly">등록만 할게요</button>
+      </div>
+      <div id="onlyBox" style="display:none">
+        <p class="desc" style="margin:16px 0 0;text-align:center">등록만 하셨어요. 질문이 생기면<br>행사 전까지 이 페이지에서 언제든 보낼 수 있습니다.</p>
+        <button class="btn ghost" id="bGoQ2">질문하러 가기</button>
+      </div>
+      <div id="askedBox" style="display:none">
+        <p class="desc" style="margin:14px 0 6px;text-align:center">이미 보내 주신 질문이 있습니다.</p>
+        <div class="ticket" id="prevQ" style="margin-top:6px"></div>
+      </div>
+    </section>
+
+    <!-- 3. 질문 -->
+    <section class="screen" id="v3">
       <p class="stepno">STEP 2 · 질문 작성</p>
       <h2>무엇을 묻고 싶으세요?</h2>
-      <div class="who"><span><b id="whoN"></b> 님</span><span id="whoP" style="color:var(--mute)"></span><button type="button" id="bEdit">수정</button></div>
+      <p class="desc" style="margin-bottom:6px">질문은 한 분당 1개만 받습니다. 보내기 전에 한 번 더 확인해 주세요.</p>
       <label class="f">질문 분야 <b>*</b></label>
       <div class="chips" id="cats"></div>
       <label class="f" for="qt">질문 내용 <b>*</b></label>
@@ -156,21 +182,17 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
         <button type="button" class="opt" data-v="opinion"><b>의견만 전달할게요</b><span>답변 없이 정책 의견으로 전달돼요</span></button>
       </div>
       <button class="btn" id="b2" disabled>질문 보내기</button>
+      <button class="btn ghost" id="bBack">뒤로</button>
     </section>
 
-    <!-- 3. 완료 -->
-    <section class="screen" id="v3">
+    <!-- 4. 질문 완료 -->
+    <section class="screen" id="v4">
       <div class="done">
         <div class="check">✓</div>
         <h2 id="dT">질문이 접수되었습니다</h2>
         <p class="desc" id="dD" style="margin:6px 0 0"></p>
       </div>
-      <div class="ticket">
-        <div class="no">접수번호<b id="tNo"></b></div>
-        <div><span class="tag" id="tCat"></span><span class="tag" id="tMode"></span><span id="tWho"></span></div>
-        <div class="q" id="tQ"></div>
-      </div>
-      <button class="btn" id="b3">질문 하나 더 하기</button>
+      <div class="ticket" id="tk"></div>
     </section>
   </main>
 </div>
@@ -178,7 +200,6 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
 <script>
 const CATS=["숙박","여행업","음식·관광식당","관광스타트업","농어촌민박","생태관광","관광교통·접근성","마케팅·홍보","인력·일자리","규제·제도","기타"];
 const $=id=>document.getElementById(id);
-let me=null,cat=null,mode=null,seq=0;
 /* 저장소(Supabase) — 공개 키라 화면에 들어가도 안전. 비어 있으면 시연 모드(저장 안 됨) */
 const SB={url:"https://lyomwsfokiphshidfkcp.supabase.co",key:"sb_publishable_HgvDJbZ9quPzy1TbvVX-NA_JDEIJszH"};
 const PREVIEW=!SB.url;
@@ -189,58 +210,74 @@ async function api(fn,b){
   return j;
 }
 const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
-try{const s=JSON.parse(localStorage.getItem("th-join")||"{}");me=s.me||null;seq=s.seq||0}catch(e){}
-const store=()=>{try{localStorage.setItem("th-join",JSON.stringify({me,seq}))}catch(e){}};
-const go=n=>{[1,2,3].forEach(i=>{$("v"+i).classList.toggle("on",i===n);$("s"+i).classList.toggle("on",i<=n)});window.scrollTo({top:innerWidth<900?$("v"+n).closest(".card").offsetTop-12:0,behavior:"smooth"})};
+let me=null,job=null,cat=null,mode=null,seq=0;
+try{const s=JSON.parse(localStorage.getItem("th-join2")||"{}");me=s.me||null;seq=s.seq||0}catch(e){}
+const store=()=>{try{localStorage.setItem("th-join2",JSON.stringify({me,seq}))}catch(e){}};
+const go=n=>{[1,2,3,4].forEach(i=>$("v"+i).classList.toggle("on",i===n));const st=n===1?1:n===4?3:2;[1,2,3].forEach(i=>$("s"+i).classList.toggle("on",i<=st));window.scrollTo({top:innerWidth<900?$("v"+n).closest(".card").offsetTop-12:0,behavior:"smooth"})};
+const chips=(id,onPick)=>{$(id).innerHTML=CATS.map(c=>`<button type="button" class="chip">${c}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest(".chip");if(!b)return;pick(id,b.textContent);onPick(b.textContent)}};
+const pick=(id,v)=>[...$(id).children].forEach(x=>x.classList.toggle("on",x.textContent===v));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ticket=q=>`<div class="no">접수번호<b>${esc(q.no)}</b></div><div><span class="tag">${esc(q.cat)}</span><span class="tag">${q.mode==="opinion"?"의견 전달":"답변 희망"}</span><span>${esc(me.name)} 님</span></div><div class="q">${esc(q.text)}</div>`;
 
-/* STEP 1 */
+/* STEP 1 등록 */
 const fmt=v=>{const d=v.replace(/\D/g,"").slice(0,11);return d.length<4?d:d.length<8?d.slice(0,3)+"-"+d.slice(3):d.slice(0,3)+"-"+d.slice(3,d.length-4)+"-"+d.slice(-4)};
-const okN=()=>$("nm").value.trim().length>=2;
 const digits=()=>$("ph").value.replace(/\D/g,"");
+const okN=()=>$("nm").value.trim().length>=2;
 const okP=()=>/^01[016789]\d{7,8}$/.test(digits());
-const v1=()=>{$("b1").disabled=!(okN()&&okP()&&$("ag").checked)};
-/* 입력 중에는 값을 건드리지 않음(모바일 키보드 호환) — 판정만 하고, 포맷은 칸을 벗어날 때 */
-["input","keyup","change","paste"].forEach(ev=>$("ph").addEventListener(ev,()=>setTimeout(v1,0)));
-["input","keyup","change"].forEach(ev=>$("nm").addEventListener(ev,()=>setTimeout(v1,0)));$("ag").addEventListener("change",v1);
+const v1=()=>{$("b1").disabled=!(okN()&&okP()&&job&&$("ag").checked)};
+["input","keyup","change","paste"].forEach(ev=>{$("ph").addEventListener(ev,()=>setTimeout(v1,0));$("nm").addEventListener(ev,()=>setTimeout(v1,0))});
+$("ag").addEventListener("change",v1);
+chips("jobs",v=>{job=v;v1()});
 $("nm").addEventListener("blur",()=>{const b=$("nm").value&&!okN();$("nm").classList.toggle("bad",b);$("nmH").textContent=b?"이름을 2자 이상 입력해 주세요.":""});
 $("ph").addEventListener("blur",()=>{if(okP())$("ph").value=fmt(digits());const b=$("ph").value&&!okP();$("ph").classList.toggle("bad",b);$("phH").textContent=b?"휴대전화 번호를 다시 확인해 주세요.":""});
 $("tg").onclick=e=>{e.preventDefault();$("terms").classList.toggle("open");$("tg").textContent=$("terms").classList.contains("open")?"닫기":"보기"};
 $("b1").onclick=async()=>{
-  const m={name:$("nm").value.trim(),phone:fmt(digits())};
-  busy($("b1"),true,"등록 중…");$("phH").textContent="";
-  try{if(!PREVIEW){m.rid=await api("th_join",{p_name:m.name,p_phone:m.phone,p_agree:true})}me=m;store();enter2()}
-  catch(e){$("phH").textContent=e.message}
-  busy($("b1"),false,"등록하고 질문하기");v1();
-};
-const mask=p=>{const d=p.replace(/\D/g,"");return d.slice(0,3)+"-****-"+d.slice(-4)};
-function enter2(){$("whoN").textContent=me.name;$("whoP").textContent=mask(me.phone);go(2);}
-$("bEdit").onclick=()=>{$("nm").value=me.name;$("ph").value=me.phone;$("ag").checked=true;v1();go(1)};
-
-/* STEP 2 */
-$("cats").innerHTML=CATS.map(c=>`<button type="button" class="chip">${c}</button>`).join("");
-$("cats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;[...$("cats").children].forEach(x=>x.classList.toggle("on",x===b));cat=b.textContent;v2()};
-const v2=()=>{const n=$("qt").value.trim().length;$("cnt").textContent=$("qt").value.length;$("b2").disabled=!(cat&&mode&&n>=5);$("b2").textContent=mode==="opinion"?"의견 보내기":"질문 보내기"};
-$("mode").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;[...$("mode").children].forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.v;v2()};
-$("qt").addEventListener("input",v2);
-$("b2").onclick=async()=>{
-  let no;busy($("b2"),true,"보내는 중…");
+  const m={name:$("nm").value.trim(),phone:fmt(digits()),job};
+  busy($("b1"),true,"등록 중…");$("b1H").textContent="";
   try{
-    if(PREVIEW){seq++;store();no="Q-"+String(seq).padStart(3,"0")}
-    else no=await api("th_ask",{p_rid:me.rid,p_cat:cat,p_mode:mode,p_text:$("qt").value.trim()});
-  }catch(e){busy($("b2"),false);v2();alert(e.message);if(e.reset){me=null;store();go(1)}return}
+    if(PREVIEW){m.rid="preview";m.q=me&&me.phone===m.phone?me.q:null}
+    else{const j=await api("th_join",{p_name:m.name,p_phone:m.phone,p_job:m.job,p_agree:true});m.rid=j.rid;m.q=j.asked?{no:j.no,cat:j.cat,mode:j.mode,text:j.text}:null}
+    me=m;store();enter2(false);
+  }catch(e){$("b1H").textContent=e.message}
+  busy($("b1"),false,"등록하기");v1();
+};
+
+/* STEP 2 등록 완료 · 선택 */
+const mask=p=>{const d=p.replace(/\D/g,"");return d.slice(0,3)+"-****-"+d.slice(-4)};
+function enter2(only){
+  $("cN").textContent=me.name;$("cJ").textContent=me.job||"";$("cP").textContent=mask(me.phone);
+  const asked=!!me.q;
+  $("askBox").style.display=!asked&&!only?"":"none";$("onlyBox").style.display=!asked&&only?"":"none";$("askedBox").style.display=asked?"":"none";
+  if(asked)$("prevQ").innerHTML=ticket(me.q);
+  go(2);
+}
+$("bOnly").onclick=()=>{me.only=true;store();enter2(true)};
+$("bEdit").onclick=()=>{$("nm").value=me.name;$("ph").value=me.phone;job=me.job;pick("jobs",job);$("ag").checked=true;v1();go(1)};
+const enter3=()=>{if(!cat&&me.job){cat=me.job;pick("cats",cat)}v2();go(3)};
+$("bGoQ").onclick=enter3;$("bGoQ2").onclick=enter3;
+$("bBack").onclick=()=>enter2(!!me.only);
+
+/* STEP 3 질문 */
+chips("cats",v=>{cat=v;v2()});
+const v2=()=>{const n=$("qt").value.trim().length;$("cnt").textContent=$("qt").value.length;$("b2").disabled=!(cat&&mode&&n>=5);$("b2").textContent=mode==="opinion"?"의견 보내기":"질문 보내기"};
+$("qt").addEventListener("input",v2);
+$("mode").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;[...$("mode").children].forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.v;v2()};
+$("b2").onclick=async()=>{
+  if(!confirm("질문은 한 분당 1개만 보낼 수 있습니다. 이대로 보낼까요?"))return;
+  const text=$("qt").value.trim();let no;busy($("b2"),true,"보내는 중…");
+  try{
+    if(PREVIEW){seq++;no="Q-"+String(seq).padStart(3,"0")}
+    else no=await api("th_ask",{p_rid:me.rid,p_cat:cat,p_mode:mode,p_text:text});
+  }catch(e){busy($("b2"),false);v2();alert(e.message);if(e.reset){me=null;store();go(1)}else if(/1개/.test(e.message)){enter2(false)}return}
   busy($("b2"),false);
+  me.q={no,cat,mode,text};store();
   const ans=mode==="answer";
   $("dT").textContent=ans?"질문이 접수되었습니다":"의견이 전달되었습니다";
-  $("dD").innerHTML=ans?"현장에서 선정된 질문은 무대에서 소개되고,<br>그 밖의 질문은 남겨 주신 연락처로 답을 드립니다.":"보내 주신 의견은 제주관광 정책에 반영되도록<br>담당 부서에 전달됩니다.";
-  $("tMode").textContent=ans?"답변 희망":"의견 전달";
-  $("tNo").textContent=no;$("tCat").textContent=cat;$("tWho").textContent=me.name+" 님";$("tQ").textContent=$("qt").value.trim();
-  go(3);
+  $("dD").innerHTML=ans?"많이 나온 질문은 행사 당일 무대에서 소개되고,<br>그 밖의 질문은 남겨 주신 연락처로 답을 드립니다.":"보내 주신 의견은 제주관광 정책에 반영되도록<br>담당 부서에 전달됩니다.";
+  $("tk").innerHTML=ticket(me.q);go(4);
 };
 
-/* STEP 3 */
-$("b3").onclick=()=>{$("qt").value="";cat=null;mode=null;[...$("cats").children,...$("mode").children].forEach(x=>x.classList.remove("on"));v2();enter2()};
-
-if(me&&(PREVIEW||me.rid)) enter2();
+if(me&&me.rid&&(PREVIEW||me.rid!=="preview")){job=me.job;enter2(!!me.only)}
 </script>
 </body>
 </html>
