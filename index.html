@@ -148,17 +148,13 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
       <div class="done">
         <div class="check">✓</div>
         <h2>등록이 완료되었습니다</h2>
-        <p class="desc" style="margin:6px 0 0"><b id="cN"></b> 님, 12월 4일(금) 15:00<br>제주관광공사 웰컴센터 웰컴홀에서 만나요.</p>
+        <p class="desc" id="cInfo" style="margin:6px 0 0"><b id="cN"></b> 님, 12월 4일(금) 15:00<br>제주관광공사 웰컴센터 웰컴홀에서 만나요.</p>
       </div>
-      <div class="who" style="margin-top:16px"><span id="cJ" class="tag"></span><span id="cP" style="color:var(--mute)"></span><button type="button" id="bEdit">수정</button></div>
+      <div class="who" id="cWho" style="margin-top:16px"><span id="cJ" class="tag"></span><span id="cP" style="color:var(--mute)"></span><button type="button" id="bEdit">수정</button></div>
       <div id="askBox">
         <p class="desc" style="margin:14px 0 0;text-align:center">타운홀 미팅에서 묻고 싶은 것이 있으신가요?<br><span style="font-size:13px">질문은 한 분당 1개만 받습니다.</span></p>
         <button class="btn" id="bGoQ">질문하러 가기</button>
         <button class="btn ghost" id="bOnly">등록만 할게요</button>
-      </div>
-      <div id="onlyBox" style="display:none">
-        <p class="desc" style="margin:16px 0 0;text-align:center">등록만 하셨어요. 질문이 생기면<br>행사 전까지 이 페이지에서 언제든 보낼 수 있습니다.</p>
-        <button class="btn ghost" id="bGoQ2">질문하러 가기</button>
       </div>
       <div id="askedBox" style="display:none">
         <p class="desc" style="margin:14px 0 6px;text-align:center">이미 보내 주신 질문이 있습니다.</p>
@@ -247,14 +243,16 @@ const mask=p=>{const d=p.replace(/\D/g,"");return d.slice(0,3)+"-****-"+d.slice(
 function enter2(only){
   $("cN").textContent=me.name;$("cJ").textContent=me.job||"";$("cP").textContent=mask(me.phone);
   const asked=!!me.q;
-  $("askBox").style.display=!asked&&!only?"":"none";$("onlyBox").style.display=!asked&&only?"":"none";$("askedBox").style.display=asked?"":"none";
+  const plain=only&&!asked; /* 등록만: 완료 문구만 */
+  $("askBox").style.display=!asked&&!only?"":"none";$("askedBox").style.display=asked?"":"none";
+  $("cInfo").style.display=plain?"none":"";$("cWho").style.display=plain?"none":"";
   if(asked)$("prevQ").innerHTML=ticket(me.q);
-  go(2);
+  go(2);if(plain||asked)$("s3").classList.add("on");
 }
 $("bOnly").onclick=()=>{me.only=true;store();enter2(true)};
 $("bEdit").onclick=()=>{$("nm").value=me.name;$("ph").value=me.phone;job=me.job;pick("jobs",job);$("ag").checked=true;v1();go(1)};
 const enter3=()=>{if(!cat&&me.job){cat=me.job;pick("cats",cat)}v2();go(3)};
-$("bGoQ").onclick=enter3;$("bGoQ2").onclick=enter3;
+$("bGoQ").onclick=enter3;
 $("bBack").onclick=()=>enter2(!!me.only);
 
 /* STEP 3 질문 */
