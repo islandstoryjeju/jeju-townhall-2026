@@ -105,6 +105,9 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
 .badge+.kicker{margin-top:12px}
 .lead{font-size:14.5px;line-height:1.55;color:#3a4060;background:#f5f6fb;border-radius:12px;padding:12px 14px;margin-bottom:6px}
 @media (min-width:900px){.badge{font-size:16px;padding:6px 16px}}
+.grp{padding:10px 0 12px;border-bottom:1px solid var(--line)}.grp:last-child{border-bottom:0;padding-bottom:0}
+.gt{font-size:13.5px;font-weight:800;color:#3a4060;margin:0 0 8px}
+.fdesc{font-size:13px;color:var(--mute);margin:-2px 0 4px}
 </style>
 </head>
 <body>
@@ -144,10 +147,11 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
       <label class="f" for="ph">연락처 <b>*</b></label>
       <input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
       <p class="hint" id="phH"></p>
-      <label class="f" for="org">소속 <b>*</b></label>
+      <label class="f" for="org">소속명 <b>*</b></label>
       <input type="text" id="org" maxlength="40" placeholder="예) OO호텔, OO여행사, 개인">
-      <label class="f">활동 분야 <b>*</b></label>
-      <div class="chips" id="cats"></div>
+      <label class="f">소속 및 활동 분야 <b>*</b></label>
+      <p class="fdesc">현재 본인의 주된 소속 또는 활동 분야를 선택해 주세요.</p>
+      <div id="cats"></div>
       <label class="f">답변을 원하시나요? <b>*</b></label>
       <div class="seg" id="mode">
         <button type="button" class="opt" data-v="answer"><b>답변받기</b><span>남겨 주신 연락처로 답변을 드려요</span></button>
@@ -156,7 +160,7 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
       <div class="agree">
         <label class="row"><input type="checkbox" id="ag"> 개인정보 수집·이용 동의 (필수)<button type="button" id="tg">보기</button></label>
         <dl class="terms" id="terms">
-          <dt>수집 항목</dt><dd>이름, 연락처, 소속, 활동 분야</dd>
+          <dt>수집 항목</dt><dd>이름, 연락처, 소속명, 소속 및 활동 분야</dd>
           <dt>이용 목적</dt><dd>도민 의견 수렴, 의견 내용 확인 및 답변 안내</dd>
           <dt>보유 기간</dt><dd>행사 종료 후 1개월 이내 파기</dd>
           <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 의견 제출이 제한됩니다.</dd>
@@ -182,6 +186,11 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
 <script>
 const CATS=["숙박","여행업","음식·관광식당","관광스타트업","농어촌민박","생태관광","관광교통·접근성","마케팅·홍보","인력·일자리","규제·제도","기타"];
 const $=id=>document.getElementById(id);
+const JOB_GROUPS=[["관광산업",["숙박업","여행업","식음료업","관광지·체험업","교통·운송업","쇼핑·유통업","기타 관광서비스업"]],["행정·유관기관",["행정기관(공무원)","공공기관","협회·단체","학계·연구기관"]],["기타",["일반 도민","기타"]]];
+const renderGroups=(id,sel)=>{$(id).innerHTML=JOB_GROUPS.map(([g,a])=>`<div class="grp"><p class="gt">${g}</p><div class="chips">${a.map(c=>`<button type="button" class="chip${c===sel?" on":""}">${c}</button>`).join("")}</div></div>`).join("")};
+const ALLJOBS=JOB_GROUPS.flatMap(g=>g[1]);
+const pickGroup=(id,v)=>$(id).querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===v));
+
 /* 저장소(Supabase) — 공개 키. 비어 있으면 시연 모드 */
 const SB={url:"https://lyomwsfokiphshidfkcp.supabase.co",key:"sb_publishable_HgvDJbZ9quPzy1TbvVX-NA_JDEIJszH"};
 const PREVIEW=!SB.url;
@@ -195,7 +204,7 @@ const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
 const go=n=>{[1,2,3].forEach(i=>{$("v"+i).classList.toggle("on",i===n);$("s"+i).classList.toggle("on",i<=n)});window.scrollTo({top:innerWidth<900?$("v"+n).closest(".card").offsetTop-12:0,behavior:"smooth"})};
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let field=null,mode=null,seq=0;
-try{const s=JSON.parse(localStorage.getItem("th-op")||"{}");seq=s.seq||0;if(s.me){$("nm").value=s.me.name||"";$("ph").value=s.me.phone||"";$("org").value=s.me.org||"";field=s.me.field||null}}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("th-op")||"{}");seq=s.seq||0;if(s.me){$("nm").value=s.me.name||"";$("ph").value=s.me.phone||"";$("org").value=s.me.org||"";field=ALLJOBS.includes(s.me.field)?s.me.field:null}}catch(e){}
 
 /* STEP 1 */
 const v1=()=>{$("cnt").textContent=$("qt").value.length;$("b1").disabled=$("qt").value.trim().length<5};
@@ -212,8 +221,8 @@ const v2=()=>{$("b2").disabled=!(okN()&&okP()&&okO()&&field&&mode&&$("ag").check
 $("ag").addEventListener("change",v2);
 $("nm").addEventListener("blur",()=>{const b=$("nm").value&&!okN();$("nm").classList.toggle("bad",b);$("nmH").textContent=b?"이름을 2자 이상 입력해 주세요.":""});
 $("ph").addEventListener("blur",()=>{if(okP())$("ph").value=fmt(digits());const b=$("ph").value&&!okP();$("ph").classList.toggle("bad",b);$("phH").textContent=b?"연락처(휴대전화)를 다시 확인해 주세요.":""});
-$("cats").innerHTML=CATS.map(c=>`<button type="button" class="chip${c===field?" on":""}">${c}</button>`).join("");
-$("cats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;[...$("cats").children].forEach(x=>x.classList.toggle("on",x===b));field=b.textContent;v2()};
+renderGroups("cats",field);
+$("cats").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;field=b.textContent;pickGroup("cats",field);v2()};
 $("mode").onclick=e=>{const b=e.target.closest(".opt");if(!b)return;[...$("mode").children].forEach(x=>x.classList.toggle("on",x===b));mode=b.dataset.v;v2()};
 $("tg").onclick=e=>{e.preventDefault();$("terms").classList.toggle("open");$("tg").textContent=$("terms").classList.contains("open")?"닫기":"보기"};
 $("b2").onclick=async()=>{

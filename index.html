@@ -101,6 +101,9 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
   .foot img{height:28px}.foot img+img{height:26px}
   .card{padding:28px 28px 26px}
 }
+.grp{padding:10px 0 12px;border-bottom:1px solid var(--line)}.grp:last-child{border-bottom:0;padding-bottom:0}
+.gt{font-size:13.5px;font-weight:800;color:#3a4060;margin:0 0 8px}
+.fdesc{font-size:13px;color:var(--mute);margin:-2px 0 4px}
 </style>
 </head>
 <body>
@@ -121,19 +124,20 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
     <section class="screen on" id="v1">
       <p class="stepno">STEP 1 · 참석 등록</p>
       <h2>참석자 등록</h2>
-      <p class="desc">이름·휴대전화·직업군을 입력해 주세요.<br>참석 확인과 질문 답변 연락에만 사용합니다.</p>
+      <p class="desc">이름·휴대전화·소속 및 활동 분야를 입력해 주세요.<br>참석 확인과 질문 답변 연락에만 사용합니다.</p>
       <label class="f" for="nm">이름 <b>*</b></label>
       <input type="text" id="nm" autocomplete="name" maxlength="20" placeholder="홍길동">
       <p class="hint" id="nmH"></p>
       <label class="f" for="ph">휴대전화 <b>*</b></label>
       <input type="tel" id="ph" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000">
       <p class="hint" id="phH"></p>
-      <label class="f">직업군 <b>*</b></label>
-      <div class="chips" id="jobs"></div>
+      <label class="f">소속 및 활동 분야 <b>*</b></label>
+      <p class="fdesc">현재 본인의 주된 소속 또는 활동 분야를 선택해 주세요.</p>
+      <div id="jobs"></div>
       <div class="agree">
         <label class="row"><input type="checkbox" id="ag"> 개인정보 수집·이용 동의 (필수)<button type="button" id="tg">보기</button></label>
         <dl class="terms" id="terms">
-          <dt>수집 항목</dt><dd>이름, 휴대전화 번호, 직업군</dd>
+          <dt>수집 항목</dt><dd>이름, 휴대전화 번호, 소속 및 활동 분야</dd>
           <dt>이용 목적</dt><dd>타운홀 미팅 참석 확인, 질문 접수 및 답변·결과 안내</dd>
           <dt>보유 기간</dt><dd>행사 종료 후 1개월 이내 파기</dd>
           <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 사전 등록이 제한됩니다.</dd>
@@ -196,6 +200,11 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
 <script>
 const CATS=["숙박","여행업","음식·관광식당","관광스타트업","농어촌민박","생태관광","관광교통·접근성","마케팅·홍보","인력·일자리","규제·제도","기타"];
 const $=id=>document.getElementById(id);
+const JOB_GROUPS=[["관광산업",["숙박업","여행업","식음료업","관광지·체험업","교통·운송업","쇼핑·유통업","기타 관광서비스업"]],["행정·유관기관",["행정기관(공무원)","공공기관","협회·단체","학계·연구기관"]],["기타",["일반 도민","기타"]]];
+const renderGroups=(id,sel)=>{$(id).innerHTML=JOB_GROUPS.map(([g,a])=>`<div class="grp"><p class="gt">${g}</p><div class="chips">${a.map(c=>`<button type="button" class="chip${c===sel?" on":""}">${c}</button>`).join("")}</div></div>`).join("")};
+const ALLJOBS=JOB_GROUPS.flatMap(g=>g[1]);
+const pickGroup=(id,v)=>$(id).querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x.textContent===v));
+
 /* 저장소(Supabase) — 공개 키라 화면에 들어가도 안전. 비어 있으면 시연 모드(저장 안 됨) */
 const SB={url:"https://lyomwsfokiphshidfkcp.supabase.co",key:"sb_publishable_HgvDJbZ9quPzy1TbvVX-NA_JDEIJszH"};
 const PREVIEW=!SB.url;
@@ -223,7 +232,8 @@ const okP=()=>/^01[016789]\d{7,8}$/.test(digits());
 const v1=()=>{$("b1").disabled=!(okN()&&okP()&&job&&$("ag").checked)};
 ["input","keyup","change","paste"].forEach(ev=>{$("ph").addEventListener(ev,()=>setTimeout(v1,0));$("nm").addEventListener(ev,()=>setTimeout(v1,0))});
 $("ag").addEventListener("change",v1);
-chips("jobs",v=>{job=v;v1()});
+renderGroups("jobs",job);
+$("jobs").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;job=b.textContent;pickGroup("jobs",job);v1()};
 $("nm").addEventListener("blur",()=>{const b=$("nm").value&&!okN();$("nm").classList.toggle("bad",b);$("nmH").textContent=b?"이름을 2자 이상 입력해 주세요.":""});
 $("ph").addEventListener("blur",()=>{if(okP())$("ph").value=fmt(digits());const b=$("ph").value&&!okP();$("ph").classList.toggle("bad",b);$("phH").textContent=b?"휴대전화 번호를 다시 확인해 주세요.":""});
 $("tg").onclick=e=>{e.preventDefault();$("terms").classList.toggle("open");$("tg").textContent=$("terms").classList.contains("open")?"닫기":"보기"};
@@ -250,8 +260,8 @@ function enter2(only){
   go(2);if(plain||asked)$("s3").classList.add("on");
 }
 $("bOnly").onclick=()=>{me.only=true;store();enter2(true)};
-$("bEdit").onclick=()=>{$("nm").value=me.name;$("ph").value=me.phone;job=me.job;pick("jobs",job);$("ag").checked=true;v1();go(1)};
-const enter3=()=>{if(!cat&&me.job){cat=me.job;pick("cats",cat)}v2();go(3)};
+$("bEdit").onclick=()=>{$("nm").value=me.name;$("ph").value=me.phone;job=ALLJOBS.includes(me.job)?me.job:null;pickGroup("jobs",job);$("ag").checked=true;v1();go(1)};
+const enter3=()=>{v2();go(3)};
 $("bGoQ").onclick=enter3;
 $("bBack").onclick=()=>enter2(!!me.only);
 
@@ -275,7 +285,7 @@ $("b2").onclick=async()=>{
   $("tk").innerHTML=ticket(me.q);go(4);
 };
 
-if(me&&me.rid&&(PREVIEW||me.rid!=="preview")){job=me.job;enter2(!!me.only)}
+if(me&&me.rid&&(PREVIEW||me.rid!=="preview")){job=ALLJOBS.includes(me.job)?me.job:null;pickGroup("jobs",job);enter2(!!me.only)}
 </script>
 </body>
 </html>
