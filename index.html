@@ -52,8 +52,8 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
 .agree button{margin-left:auto;font:inherit;font-size:13px;color:var(--mute);background:none;border:0;text-decoration:underline;cursor:pointer}
 .terms{display:none;margin-top:10px;font-size:13px;color:#4a5070;line-height:1.6;background:#f5f6fa;border-radius:8px;padding:10px 12px}
 .terms.open{display:block}
-.terms dt{font-weight:700;float:left;width:68px}
-.terms dd{margin-left:68px}
+.terms dt{font-weight:700;margin-top:8px}.terms dt:first-child{margin-top:0}
+.terms dd{margin:0}
 /* 분야 칩 */
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-size:14.5px;font-weight:600;border:1.5px solid var(--line);background:#fff;color:#3a4060;border-radius:999px;padding:9px 14px;cursor:pointer;transition:all .15s}
@@ -139,10 +139,12 @@ textarea{min-height:150px;resize:vertical;line-height:1.55}
       <div class="agree">
         <label class="row"><input type="checkbox" id="ag"> 개인정보 수집·이용 동의 (필수)<button type="button" id="tg">보기</button></label>
         <dl class="terms" id="terms">
-          <dt>수집 항목</dt><dd>(필수) 이름, 휴대전화 번호, 소속 및 활동 분야 / (선택) 소속명</dd>
-          <dt>이용 목적</dt><dd>타운홀 미팅 참석 확인, 질문 접수 및 답변·결과 안내</dd>
-          <dt>보유 기간</dt><dd>행사 종료 후 1개월 이내 파기</dd>
-          <dt>거부 권리</dt><dd>동의를 거부할 수 있으며, 거부 시 사전 등록이 제한됩니다.</dd>
+          <dt>수집·이용 주체</dt><dd>제주특별자치도, 제주관광공사</dd>
+          <dt>수집 항목</dt><dd>(필수) 이름, 휴대전화 번호, 활동 분야 / (선택) 소속명</dd>
+          <dt>이용 목적</dt><dd>타운홀 미팅 참가 등록 및 참석 확인, 행사 운영 및 사후 안내, 건의사항 접수·분석 및 검토 결과 안내</dd>
+          <dt>보유 기간</dt><dd>행사 종료일로부터 3개월 이내(이용 목적 달성 시 지체 없이 파기)</dd>
+          <dt>처리업무 위탁</dt><dd>주식회사 아일랜드스토리(참가 등록, 의견수렴 시스템 및 행사 운영 지원)</dd>
+          <dt>동의 거부 권리</dt><dd>개인정보 수집·이용에 대한 동의를 거부할 수 있으며, 필수항목 동의 거부 시 참가 등록이 제한될 수 있습니다. 선택항목 미제공에 따른 불이익은 없습니다.</dd>
         </dl>
       </div>
       <p class="hint" id="b1H"></p>
