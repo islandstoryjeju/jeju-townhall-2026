@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>타운홀 미팅 · 접수 현황 (관리자)</title>
+<style>
+@font-face{font-family:P;src:url(../P-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(../P-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../P-ExtraBold.woff2);font-weight:800}
+:root{--navy:#24367a;--ink:#1c2340;--mute:#6b7189;--line:#e3e6ee;--bg:#f3f4f8;--gold:#e9a92f;--pale:#eef0fa}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:P,-apple-system,"Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all}
+header{background:var(--navy);color:#fff;padding:18px 20px}
+header .k{font-size:13px;color:#f3cf8a;font-weight:600}
+header h1{font-size:20px;font-weight:800;margin-top:2px}
+header .meta{font-size:12.5px;color:#c9d0ea;margin-top:6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+header button{font:inherit;font-size:12.5px;color:#fff;background:rgba(255,255,255,.14);border:0;border-radius:6px;padding:5px 10px;cursor:pointer}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.card{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.card .l{font-size:13px;color:var(--mute);font-weight:600}
+.card .v{font-size:30px;font-weight:800;color:var(--navy);margin-top:2px}
+.card .s{font-size:12.5px;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.panel{display:none}.panel.on{display:block}
+.box{background:#fff;border-radius:12px;border:1px solid var(--line);padding:14px 16px;margin-bottom:12px}
+.box h3{font-size:14.5px;font-weight:800;margin-bottom:10px}
+.bars{display:grid;grid-template-columns:150px 1fr 40px;gap:6px 10px;align-items:center;font-size:13px}
+.bar{height:14px;background:var(--pale);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--navy);border-radius:4px}
+.bars .n{text-align:right;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools input,.tools select{font:inherit;font-size:13.5px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:#fff}
+.tools input{flex:1;min-width:160px}.tools input[type=checkbox]{flex:none;min-width:0;width:16px;height:16px}
+.tools label{font-size:13px;color:var(--mute);display:flex;gap:4px;align-items:center}
+.btn2{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--navy);color:var(--navy);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th{background:#f6f7fb;color:var(--mute);font-weight:700;font-size:12.5px;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{white-space:pre-wrap;line-height:1.55;min-width:260px}
+td.nw{white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--pale);color:var(--navy);white-space:nowrap}
+.tag.a{background:#fff3dc;color:#9a6200}
+.tag.g{background:#f0f1f4;color:var(--mute)}
+.scroll{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+.empty{padding:28px;text-align:center;color:var(--mute);font-size:14px}
+#login{max-width:360px;margin:12vh auto;background:#fff;border-radius:14px;padding:26px 22px;border:1px solid var(--line);text-align:center}
+#login h2{font-size:18px;font-weight:800;margin:6px 0 14px}
+#login input{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+#login button{width:100%;margin-top:10px;font:inherit;font-weight:800;font-size:15px;color:#fff;background:var(--navy);border:0;border-radius:10px;padding:12px;cursor:pointer}
+#lerr{color:#c0392b;font-size:13px;margin-top:8px;min-height:18px}
+@media (max-width:720px){
+.scroll{border:0;overflow:visible}table,tbody,tr,td{display:block;width:100%}thead{display:none}
+tr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+td{display:inline-block;width:auto;border:0;padding:1px 8px 1px 0;font-size:12.5px;color:var(--mute)}
+td.t{display:block;width:100%;min-width:0;color:var(--ink);font-size:14.5px;padding:6px 0}
+td:first-child{color:var(--ink)}td.empty{display:block;color:var(--mute)}
+.cards{grid-template-columns:1fr 1fr 1fr}.card{padding:10px 12px}.card .v{font-size:24px}.bars{grid-template-columns:110px 1fr 30px}}
+</style>
+</head>
+<body>
+<div id="login">
+  <div style="font-size:13px;color:var(--mute);font-weight:600">민선9기 「제주, 내일을 바꾸는 타운홀 미팅」</div>
+  <h2>접수 현황 · 관리자</h2>
+  <input id="pin" type="password" placeholder="관리자 비밀번호" autocomplete="current-password">
+  <button id="bLogin">조회하기</button>
+  <p id="lerr"></p>
+</div>
+<div id="app" style="display:none">
+<header>
+  <div class="k">민선9기 「제주, 내일을 바꾸는 타운홀 미팅」 · 12월 4일(금) 15:00</div>
+  <h1>참석 등록 · 사전 질문 · 도민 의견 현황</h1>
+  <div class="meta"><span id="upd">불러오는 중…</span><button id="bRef">새로고침</button><button id="bOut">로그아웃</button></div>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="l">참석 등록</div><div class="v" id="cR">–</div><div class="s" id="cR2"></div></div>
+    <div class="card"><div class="l">사전 질문</div><div class="v" id="cQ">–</div><div class="s" id="cQ2"></div></div>
+    <div class="card"><div class="l">도민 의견</div><div class="v" id="cO">–</div><div class="s" id="cO2"></div></div>
+  </div>
+  <div class="tabs"><button data-t="q" class="on">사전 질문</button><button data-t="r">참석 등록</button><button data-t="o">도민 의견</button></div>
+
+  <section class="panel on" id="p-q">
+    <div class="box"><h3>질문 분야별</h3><div class="bars" id="qBars"></div></div>
+    <div class="tools"><input id="qS" placeholder="질문 · 이름 · 소속 검색"><select id="qC"><option value="">전체 분야</option></select><select id="qM"><option value="">답변 희망 전체</option><option value="answer">답변 희망</option><option value="opinion">의견만 전달</option></select><label><input type="checkbox" class="showPh"> 연락처 보기</label><button class="btn2" id="qCsv">CSV 저장</button></div>
+    <div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>분야</th><th>구분</th><th>질문</th><th>이름</th><th>소속</th><th>연락처</th></tr></thead><tbody id="qT"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="p-r">
+    <div class="box"><h3>소속 및 활동 분야별</h3><div class="bars" id="rBars"></div></div>
+    <div class="tools"><input id="rS" placeholder="이름 · 소속 검색"><select id="rJ"><option value="">전체 분야</option></select><label><input type="checkbox" class="showPh"> 연락처 보기</label><button class="btn2" id="rCsv">CSV 저장</button></div>
+    <div class="scroll"><table><thead><tr><th>#</th><th>등록</th><th>이름</th><th>소속명</th><th>소속 및 활동 분야</th><th>질문</th><th>연락처</th></tr></thead><tbody id="rT"></tbody></table></div>
+  </section>
+
+  <section class="panel" id="p-o">
+    <div class="box"><h3>활동 분야별</h3><div class="bars" id="oBars"></div></div>
+    <div class="tools"><input id="oS" placeholder="의견 · 이름 · 소속 검색"><select id="oM"><option value="">답변 희망 전체</option><option value="answer">답변받기</option><option value="opinion">의견만 전달</option></select><label><input type="checkbox" class="showPh"> 연락처 보기</label><button class="btn2" id="oCsv">CSV 저장</button></div>
+    <div class="scroll"><table><thead><tr><th>번호</th><th>접수</th><th>구분</th><th>의견</th><th>이름</th><th>소속</th><th>분야</th><th>연락처</th></tr></thead><tbody id="oT"></tbody></table></div>
+  </section>
+</main>
+</div>
+<script>
+const SB={url:"https://lyomwsfokiphshidfkcp.supabase.co",key:"sb_publishable_HgvDJbZ9quPzy1TbvVX-NA_JDEIJszH"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rpc=async(fn,body)=>{const r=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||r.status);return j};
+const mask=p=>{const d=String(p||"").replace(/\D/g,"");return d?d.slice(0,3)+"-****-"+d.slice(-4):""};
+const qno=n=>"Q-"+String(n).padStart(3,"0"), ono=n=>"O-"+String(n).padStart(3,"0");
+let PIN=sessionStorage.getItem("th-admin")||"", D={regs:[],qs:[],ops:[]}, showPh=false, timer;
+
+async function load(){
+  const [a,o]=await Promise.all([rpc("th_admin_list",{p_pin:PIN,p_after:0}),rpc("th_admin_opinions",{p_pin:PIN,p_after:0})]);
+  D={regs:a.reglist||[],qs:a.qs||[],ops:o||[]};
+  const now=new Date();$("upd").textContent="최종 갱신 "+now.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",second:"2-digit"})+" · 30초마다 자동 갱신";
+  render();
+}
+function bars(el,list){
+  const m={};list.forEach(x=>{const k=x||"(미입력)";m[k]=(m[k]||0)+1});
+  const arr=Object.entries(m).sort((a,b)=>b[1]-a[1]);const mx=Math.max(1,...arr.map(x=>x[1]));
+  $(el).innerHTML=arr.length?arr.map(([k,v])=>`<span>${esc(k)}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span class="n">${v}</span>`).join(""):'<span style="color:var(--mute)">아직 없습니다</span>';
+}
+function fillSel(el,vals){const s=$(el),cur=s.value;const first=s.options[0].outerHTML;s.innerHTML=first+[...new Set(vals.filter(Boolean))].sort().map(v=>`<option>${esc(v)}</option>`).join("");s.value=cur}
+const hit=(q,...f)=>!q||f.some(v=>String(v||"").toLowerCase().includes(q));
+const modeTag=m=>m==="answer"?'<span class="tag a">답변 희망</span>':'<span class="tag g">의견만</span>';
+function render(){
+  const {regs,qs,ops}=D;
+  $("cR").textContent=regs.length;$("cR2").textContent="질문 작성 "+regs.filter(r=>r.asked).length+"명";
+  $("cQ").textContent=qs.length;$("cQ2").textContent="답변 희망 "+qs.filter(q=>q.mode==="answer").length+"건";
+  $("cO").textContent=ops.length;$("cO2").textContent="답변받기 "+ops.filter(o=>o.mode==="answer").length+"건";
+  bars("qBars",qs.map(q=>q.cat));bars("rBars",regs.map(r=>r.job));bars("oBars",ops.map(o=>o.field));
+  fillSel("qC",qs.map(q=>q.cat));fillSel("rJ",regs.map(r=>r.job));
+  const ph=p=>showPh?esc(p):mask(p);
+  let s=$("qS").value.trim().toLowerCase(),c=$("qC").value,m=$("qM").value;
+  const ql=qs.filter(q=>(!c||q.cat===c)&&(!m||q.mode===m)&&hit(s,q.text,q.name,q.org,q.job)).slice().reverse();
+  $("qT").innerHTML=ql.length?ql.map(q=>`<tr><td class="nw"><b>${qno(q.no)}</b></td><td class="nw">${esc(q.time)}</td><td><span class="tag">${esc(q.cat)}</span></td><td>${modeTag(q.mode)}</td><td class="t">${esc(q.text)}</td><td class="nw">${esc(q.name)}</td><td>${esc([q.org,q.job].filter(Boolean).join(" · "))}</td><td class="nw">${ph(q.phone)}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">해당하는 질문이 없습니다</td></tr>';
+  s=$("rS").value.trim().toLowerCase();const j=$("rJ").value;
+  const rl=regs.map((r,i)=>({...r,i:i+1})).filter(r=>(!j||r.job===j)&&hit(s,r.name,r.org)).reverse();
+  $("rT").innerHTML=rl.length?rl.map(r=>`<tr><td>${r.i}</td><td class="nw">${esc(r.time)}</td><td class="nw">${esc(r.name)}</td><td>${esc(r.org)}</td><td>${esc(r.job)}</td><td>${r.asked?'<span class="tag">질문함</span>':'<span class="tag g">등록만</span>'}</td><td class="nw">${ph(r.phone)}</td></tr>`).join(""):'<tr><td colspan="7" class="empty">해당하는 등록이 없습니다</td></tr>';
+  s=$("oS").value.trim().toLowerCase();m=$("oM").value;
+  const ol=ops.filter(o=>(!m||o.mode===m)&&hit(s,o.text,o.name,o.org,o.field)).slice().reverse();
+  $("oT").innerHTML=ol.length?ol.map(o=>`<tr><td class="nw"><b>${ono(o.no)}</b></td><td class="nw">${esc(o.time)}</td><td>${o.mode==="answer"?'<span class="tag a">답변받기</span>':'<span class="tag g">의견만</span>'}</td><td class="t">${esc(o.text)}</td><td class="nw">${esc(o.name)}</td><td>${esc(o.org)}</td><td>${esc(o.field)}</td><td class="nw">${ph(o.phone)}</td></tr>`).join(""):'<tr><td colspan="8" class="empty">해당하는 의견이 없습니다</td></tr>';
+}
+function csv(name,head,rows){
+  const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+  const t="﻿"+[head,...rows].map(r=>r.map(q).join(",")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/csv;charset=utf-8"}));
+  const d=new Date(),p=n=>String(n).padStart(2,"0");a.download=`${name}_${d.getMonth()+1}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}.csv`;a.click();
+}
+$("qCsv").onclick=()=>csv("타운홀_사전질문",["번호","접수시각","질문 분야","구분","질문","이름","소속명","소속 및 활동 분야","휴대전화"],D.qs.map(q=>[qno(q.no),q.time,q.cat,q.mode==="answer"?"답변 희망":"의견만 전달",q.text,q.name,q.org,q.job,q.phone]));
+$("rCsv").onclick=()=>csv("타운홀_참석등록",["#","등록시각","이름","소속명","소속 및 활동 분야","질문 여부","휴대전화"],D.regs.map((r,i)=>[i+1,r.time,r.name,r.org,r.job,r.asked?"질문함":"등록만",r.phone]));
+$("oCsv").onclick=()=>csv("타운홀_도민의견",["번호","접수시각","구분","의견","이름","소속명","활동 분야","연락처"],D.ops.map(o=>[ono(o.no),o.time,o.mode==="answer"?"답변받기":"의견만 전달",o.text,o.name,o.org,o.field,o.phone]));
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("on",p.id==="p-"+b.dataset.t))});
+document.querySelectorAll(".showPh").forEach(c=>c.onchange=()=>{showPh=c.checked;document.querySelectorAll(".showPh").forEach(x=>x.checked=showPh);render()});
+["qS","qC","qM","rS","rJ","oS","oM"].forEach(id=>$(id).addEventListener("input",render));
+async function start(){
+  $("lerr").textContent="";
+  try{await load();sessionStorage.setItem("th-admin",PIN);$("login").style.display="none";$("app").style.display="";clearInterval(timer);timer=setInterval(()=>load().catch(()=>{$("upd").textContent="갱신 실패 · 연결 확인 중"}),30000)}
+  catch(e){sessionStorage.removeItem("th-admin");$("login").style.display="";$("app").style.display="none";$("lerr").textContent=/forbidden/.test(e.message)?"비밀번호가 맞지 않습니다.":"불러오지 못했습니다. 잠시 후 다시 시도해 주세요."}
+}
+$("bLogin").onclick=()=>{PIN=$("pin").value.trim();if(PIN)start()};
+$("pin").onkeydown=e=>{if(e.key==="Enter")$("bLogin").click()};
+$("bRef").onclick=()=>load().catch(()=>{});
+$("bOut").onclick=()=>{sessionStorage.removeItem("th-admin");location.reload()};
+if(PIN)start();
+</script>
+</body>
+</html>
