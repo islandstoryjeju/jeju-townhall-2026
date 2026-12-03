@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>타운홀 미팅 · 집계 송출</title>
+<style>
+@font-face{font-family:P;src:url(../P-Regular.woff2);font-weight:400}
+@font-face{font-family:P;src:url(../P-SemiBold.woff2);font-weight:600}
+@font-face{font-family:P;src:url(../P-ExtraBold.woff2);font-weight:800}
+@font-face{font-family:P;src:url(../P-Black.woff2);font-weight:900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;font-family:P,"Malgun Gothic",sans-serif;word-break:keep-all;overflow:hidden}
+/* ── 송출 화면 1920×1080 ── */
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,rgba(26,38,96,.86),rgba(36,54,122,.78) 55%,rgba(60,62,130,.72)),url(../bg_l.jpg) center/cover}
+.scene{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.scene.on{opacity:1}
+.top{position:absolute;left:90px;top:70px;right:90px;display:flex;justify-content:space-between;align-items:flex-start}
+.pill{display:inline-block;font-weight:800;font-size:30px;color:#24367a;background:#f7d08a;border-radius:999px;padding:8px 26px;letter-spacing:-.5px}
+.h1{font-weight:900;font-size:76px;letter-spacing:-2px;margin-top:18px;line-height:1.1}
+.total{text-align:right}
+.total .l{font-size:30px;font-weight:600;color:#cfd6f2}
+.total .v{font-size:120px;font-weight:900;line-height:1;letter-spacing:-3px}
+.total .v small{font-size:52px;font-weight:800;margin-left:6px}
+.foot{position:absolute;left:90px;right:90px;bottom:46px;display:flex;justify-content:space-between;align-items:center;font-size:24px;font-weight:600;color:#cfd6f2}
+.foot .logos{display:flex;gap:34px;align-items:center}.foot .logos img{height:34px;filter:brightness(0) invert(1)}
+#cloudBox{position:absolute;left:70px;top:300px;width:1080px;height:680px}
+#cloud{width:1080px;height:680px}
+#barBox{position:absolute;left:1200px;top:300px;width:630px;height:680px;background:rgba(10,18,60,.35);border-radius:28px;padding:40px 44px}
+#barBox.wide{left:90px;width:1740px}
+#barBox h3{font-size:32px;font-weight:800;color:#f7d08a;margin-bottom:26px}
+.br{margin-bottom:22px}
+.br .t{display:flex;justify-content:space-between;font-size:32px;font-weight:800;margin-bottom:8px}
+.br .t span:last-child{color:#f7d08a}
+.br .b{height:22px;background:rgba(255,255,255,.14);border-radius:11px;overflow:hidden}
+.br .b i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f7d08a,#f2a97e);border-radius:11px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.br.r1 .t{font-size:38px}
+/* 타이틀 */
+#sTitle .c{position:absolute;left:0;right:0;top:330px;text-align:center}
+#sTitle .pill{font-size:40px;padding:12px 40px}
+#sTitle .h1{font-size:112px;margin-top:34px}
+#sTitle .s{font-size:40px;font-weight:600;color:#cfd6f2;margin-top:28px}
+/* 대표 질문 */
+#sRep .card{position:absolute;left:150px;right:150px;top:300px;bottom:170px;background:#fff;color:#1c2340;border-radius:36px;padding:70px 90px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#sRep .q{font-size:150px;font-weight:900;color:#e2e6f5;line-height:.6;height:70px}
+#sRep .txt{font-size:56px;font-weight:800;line-height:1.42;letter-spacing:-1px}
+#sRep .meta{font-size:30px;font-weight:600;color:#6b7189;margin-top:34px}
+/* ── 조작 화면 ── */
+body.ctl{background:#eef0f6;overflow:auto}
+body.ctl #wrap{display:grid;grid-template-columns:1fr 560px;gap:16px;padding:16px;min-height:100%}
+#prevBox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+#prevBox #stage{position:absolute}
+#panel{background:#fff;border-radius:12px;padding:16px;font-size:14px;color:#1c2340;overflow:auto;max-height:calc(100vh - 32px)}
+#panel h2{font-size:16px;font-weight:800;margin:14px 0 8px}#panel h2:first-child{margin-top:0}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
+.sb{font:inherit;font-weight:700;font-size:14px;border:1px solid #c9cde0;background:#fff;color:#1c2340;border-radius:8px;padding:9px 12px;cursor:pointer}
+.sb.on{background:#24367a;color:#fff;border-color:#24367a}
+.sb.live{background:#c0392b;border-color:#c0392b;color:#fff}
+.note{font-size:12.5px;color:#6b7189;line-height:1.5}
+#list{border:1px solid #e3e6ee;border-radius:8px;max-height:46vh;overflow:auto}
+.it{display:grid;grid-template-columns:22px 1fr;gap:6px;padding:8px 10px;border-bottom:1px solid #eef0f4}
+.it.off{opacity:.45}
+.it .tx{font-size:13px;line-height:1.45}
+.it .mt{display:flex;gap:6px;align-items:center;margin-top:4px;flex-wrap:wrap}
+.it select,.it input[type=text]{font:inherit;font-size:12.5px;border:1px solid #d5d9e8;border-radius:6px;padding:3px 6px}
+.it .no{font-weight:800;font-size:12.5px;color:#24367a}
+.it button{font:inherit;font-size:12px;font-weight:700;border:1px solid #24367a;color:#24367a;background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer}
+textarea{width:100%;font:inherit;font-size:13px;border:1px solid #d5d9e8;border-radius:8px;padding:8px}
+#login{position:fixed;inset:0;background:#eef0f6;display:none;align-items:center;justify-content:center;z-index:9}
+#login .bx{background:#fff;border-radius:14px;padding:26px;width:340px;text-align:center}
+#login input{width:100%;font:inherit;font-size:16px;border:1px solid #d5d9e8;border-radius:10px;padding:12px;text-align:center;margin:12px 0 8px}
+</style>
+</head>
+<body>
+<div id="login"><div class="bx"><b>집계 송출 · 관리자 비밀번호</b><input id="pin" type="password" placeholder="비밀번호"><button class="sb on" id="bPin" style="width:100%">확인</button><p class="note" id="lerr" style="color:#c0392b;margin-top:8px"></p></div></div>
+<div id="wrap">
+ <div id="prevCol">
+  <div id="prevBox">
+  <div id="stage">
+   <div class="scene" id="sTitle"><div class="c"><span class="pill" id="tPill"></span><div class="h1" id="tH1"></div><div class="s" id="tS"></div></div></div>
+   <div class="scene" id="sStat">
+     <div class="top"><div><span class="pill" id="sPill"></span><div class="h1" id="sH1"></div></div><div class="total" id="totBox"><div class="l">총 접수</div><div class="v"><span id="tot">0</span><small>건</small></div></div></div>
+     <div id="cloudBox"><canvas id="cloud" width="1080" height="680"></canvas></div>
+     <div id="barBox"><h3 id="barH"></h3><div id="bars"></div></div>
+   </div>
+   <div class="scene" id="sRep">
+     <div class="top"><div><span class="pill" id="rPill"></span><div class="h1" id="rH1"></div></div></div>
+     <div class="card"><div class="q">“</div><div class="txt" id="rTxt"></div><div class="meta" id="rMeta"></div></div>
+   </div>
+   <div class="foot"><span>민선9기 「제주, 내일을 바꾸는 타운홀 미팅」</span><span class="logos"><img src="../jeju.png" alt=""><img src="../jto.png" alt=""></span></div>
+  </div>
+  </div>
+  <p class="note" style="margin-top:8px" id="hint"></p>
+ </div>
+ <div id="panel"></div>
+</div>
+<script src="wordcloud2.js"></script>
+<script src="html2canvas.min.js"></script>
+<script>
+const SB={url:"https://lyomwsfokiphshidfkcp.supabase.co",key:"sb_publishable_HgvDJbZ9quPzy1TbvVX-NA_JDEIJszH"};
+const CTL=new URLSearchParams(location.search).has("ctl");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TOPICS=["숙박","여행업","음식·관광식당","관광스타트업","농어촌민박","생태관광","관광교통·접근성","마케팅·홍보","인력·일자리","규제·제도","기타"];
+const RULES=[["농어촌민박",/농어촌|민박|펜션/],["숙박",/숙박|호텔|리조트|숙소|객실/],["여행업",/여행업|여행사|자본금|패키지/],["음식·관광식당",/식당|음식|맛집|먹거리/],["관광스타트업",/스타트업|창업|기업 육성|벤처/],["생태관광",/생태|자연|환경|올레|숲|오름|악취|쓰레기/],["관광교통·접근성",/교통|버스|공항|렌터카|도로|차선|주차|크루즈|접근|항공|이동/],["마케팅·홍보",/홍보|마케팅|콘텐츠|축제|공연|케이팝|K-팝|컨테스트|야간/],["인력·일자리",/일자리|인력|채용|고용|청년|중장년/],["규제·제도",/규제|제도|등록|허가|기준|조례|진입장벽|철폐|수렵/]];
+const guess=t=>{for(const [k,r] of RULES)if(r.test(t))return k;return "기타"};
+const JUNK=t=>!/[가-힣]/.test(t)||/^\s*[\(\[]\s*(테스트|시험)/.test(t);
+const DEF_STOP="제주 제주도 제주시 서귀포 관광 관광객 그리고 그래서 하지만 너무 정말 매우 대한 위한 관련 생각 부분 대해 통해 위해 경우 이런 그런 필요 지금 현재 앞으로 바랍니다 부탁 궁금 의견 질문 방안 어떤 어떻게 무엇 때문 가장 모든 다른 하나 또한 특히 계획 방향 해주세요 주세요 합니다 있습니다 없습니다 있으면 좋겠습니다 생각합니다 같습니다 많이 함께 우리 저희 여러 각종 것이 이하 이상 사장님 지사님 도지사 도지사님 국장님 이후 이전 이번 다음 두가지 하나는 또하나 정도 문제 요약 제안 이름 목적 배경 기존 통한 즉각 오히려 아무런 가칭";
+const DEF={mode:"q",scene:"stat",showCount:true,showCloud:true,tags:{},excl:{},rep:null,stop:DEF_STOP,ver:0};
+let ST=Object.assign({},DEF,JSON.parse(localStorage.getItem("th-board")||"{}"));
+let PIN=localStorage.getItem("th-board-pin")||"", DATA={q:[],o:[]}, sig="";
+const save=()=>{ST.ver=Date.now();localStorage.setItem("th-board",JSON.stringify(ST));try{bc.postMessage(1)}catch(e){}};
+const bc=("BroadcastChannel" in window)?new BroadcastChannel("th-board"):null;
+
+/* ─ 화면 맞춤 ─ */
+function fit(){const st=$("stage");if(CTL){const w=$("prevBox").clientWidth;st.style.transform=`scale(${w/1920})`}else{const s=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`scale(${s})`;st.style.left=(innerWidth-1920*s)/2+"px";st.style.top=(innerHeight-1080*s)/2+"px"}}
+addEventListener("resize",fit);
+
+/* ─ 데이터 ─ */
+const rpc=async(fn,b)=>{const r=await fetch(`${SB.url}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB.key,Authorization:"Bearer "+SB.key,"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||r.status);return j};
+async function load(){
+  const [a,o]=await Promise.all([rpc("th_admin_list",{p_pin:PIN,p_after:0}),rpc("th_admin_opinions",{p_pin:PIN,p_after:0})]);
+  DATA.q=(a.qs||[]).map(q=>({k:"Q-"+q.no,no:"Q-"+String(q.no).padStart(3,"0"),text:q.text||"",topic:q.cat,who:[q.org,q.job].filter(Boolean).join(" · "),mode:q.mode,time:q.time}));
+  DATA.o=(o||[]).map(x=>({k:"O-"+x.no,no:"O-"+String(x.no).padStart(3,"0"),text:x.text||"",topic:null,who:x.field||"",mode:x.mode,time:x.time}));
+  const s=JSON.stringify(DATA);if(s!==sig){sig=s;render(true)}
+}
+const items=m=>DATA[m].filter(x=>!(ST.excl[x.k]??JUNK(x.text)));
+const topicOf=(m,x)=>ST.tags[x.k]||(m==="q"?x.topic:guess(x.text));
+
+/* ─ 한글 낱말 추출 ─ */
+const JOSA=["에서는","에게서","으로는","으로도","에서도","이라는","이라고","에서","에게","한테","으로","까지","부터","처럼","보다","하고","이나","이랑","라는","라고","은","는","이","가","을","를","에","의","도","와","과","로","만","께","들"];
+const VERB=/(합니다|습니다|입니다|니다|세요|해요|어요|아요|네요|군요|는데|지만|으면|하면|해서|하여|하는|하게|하고|하고자|하기|하지|해야|했으면|했|할|함|하|해|되는|되어|되면|되고|되|된|될|됨|있는|없는|있을|없을|있고|있으|없으|같은|같이|싶|겠|까요|나요|한다|하다|도록|려고|려|어서|아서|는지|은지|신지|할지|을지|던|든|한|운|른|칠|질|릴|요|다|고|며|서|게|면)$/;
+const ONEJ=/^.(이|가|을|를|은|는|의|에|도|로|와|과)$/;
+function words(m){
+  const stop=new Set(ST.stop.split(/\s+/).filter(Boolean));const df={};
+  items(m).forEach(x=>{const seen=new Set();
+    x.text.replace(/[^가-힣A-Za-z0-9·\s]/g," ").split(/\s+/).forEach(w=>{
+      if(!w||/^[0-9]/.test(w))return;
+      for(let p=0;p<2;p++){for(const j of JOSA){if(w.length-j.length>=2&&w.endsWith(j)){w=w.slice(0,-j.length);break}}}
+      if(w.length<2||VERB.test(w)||ONEJ.test(w)||stop.has(w))return;seen.add(w)});
+    seen.forEach(w=>df[w]=(df[w]||0)+1)});
+  return Object.entries(df).sort((a,b)=>b[1]-a[1]||b[0].length-a[0].length).slice(0,45);
+}
+
+/* ─ 그리기 ─ */
+const LBL={q:{pill:"SESSION 2 · 타운홀 미팅 참가자 의견",h1:"참가자 의견 접수 현황",bar:"질문 분야별",title:"타운홀 미팅 참가자 의견",sub:"참가 등록 · 현장 접수 의견"},
+           o:{pill:"SESSION 1 · 사전 공개 접수 의견",h1:"공개 의견수렴 접수 현황",bar:"분야별 의견",title:"사전 공개 접수 의견",sub:"보도자료 · 홍보 포스터 · SNS로 보내 주신 의견"}};
+let lastScene="",cloudSig="";
+function countUp(el,n){const t0=performance.now(),d=900;const f=t=>{const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function render(dataChanged){
+  const m=ST.mode,L=LBL[m],list=items(m);
+  ["sTitle","sStat","sRep"].forEach(id=>$(id).classList.toggle("on",id==={title:"sTitle",stat:"sStat",rep:"sRep"}[ST.scene]));
+  $("tPill").textContent=L.pill.split(" · ")[0];$("tH1").textContent=L.title;$("tS").textContent=L.sub;
+  $("sPill").textContent=L.pill;$("sH1").textContent=L.h1;$("barH").textContent=L.bar;
+  $("totBox").style.visibility=ST.showCount?"visible":"hidden";
+  const key=m+ST.scene;
+  if(ST.scene==="stat"&&(key!==lastScene||dataChanged)){countUp($("tot"),list.length)}else $("tot").textContent=list.length;
+  // 막대
+  const cnt={};list.forEach(x=>{const t=topicOf(m,x);cnt[t]=(cnt[t]||0)+1});
+  const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]||(a[0]==="기타")-(b[0]==="기타")).slice(0,ST.showCloud?6:8);const mx=Math.max(1,...arr.map(x=>x[1]));
+  $("barBox").classList.toggle("wide",!ST.showCloud);$("cloudBox").style.display=ST.showCloud?"":"none";
+  $("bars").innerHTML=arr.length?arr.map(([k,v],i)=>`<div class="br${i===0?" r1":""}"><div class="t"><span>${esc(k)}</span><span>${ST.showCount?v+"건":""}</span></div><div class="b"><i data-w="${v/mx*100}"></i></div></div>`).join(""):'<div style="font-size:30px;color:#cfd6f2">접수된 의견을 집계하고 있습니다</div>';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".br .b i").forEach(i=>i.style.width=i.dataset.w+"%")));
+  // 워드클라우드
+  if(ST.showCloud&&ST.scene==="stat"){const ws=words(m);const cs=JSON.stringify(ws)+m;if(cs!==cloudSig||key!==lastScene){cloudSig=cs;drawCloud(ws)}}
+  // 대표 질문
+  if(ST.rep){$("rPill").textContent=ST.rep.label||L.pill;$("rH1").textContent=ST.rep.title||"";$("rTxt").textContent=ST.rep.text||"";$("rMeta").textContent=ST.rep.meta||""}
+  lastScene=key;
+  if(CTL)panel();
+}
+function drawCloud(ws){
+  const c=$("cloud"),ctx=c.getContext("2d");ctx.clearRect(0,0,c.width,c.height);if(!ws.length||!window.WordCloud)return;
+  const mx=ws[0][1],mn=ws[ws.length-1][1];
+  const size=v=>mx===mn?(ws.length>30?44:62):40+(v-mn)/(mx-mn)*(ws.length>12?110:130);
+  const COL=["#ffffff","#f7d08a","#f2a97e","#cfd0f6","#a9d6f5","#ffffff","#ffe2b0"];
+  WordCloud(c,{list:ws.map(([w,v])=>[w,size(v)]),fontFamily:"P",fontWeight:"800",color:(w,wt,fs,d,th,i)=>COL[Math.abs(hash(w))%COL.length],
+    backgroundColor:"rgba(0,0,0,0)",rotateRatio:0,gridSize:10,weightFactor:1,shrinkToFit:true,drawOutOfBound:false,shuffle:false,wait:35,origin:[540,340]});
+}
+const hash=s=>{let h=0;for(const ch of s)h=(h*31+ch.charCodeAt(0))|0;return h};
+
+/* ─ 조작 패널 ─ */
+function panel(){
+  const m=ST.mode,all=DATA[m];
+  const live=k=>ST.scene===k?" live":"";
+  $("panel").innerHTML=`
+  <h2>세션 선택</h2>
+  <div class="row"><button class="sb${m==="o"?" on":""}" data-a="mode" data-v="o">SESSION 1 · 공개 의견</button><button class="sb${m==="q"?" on":""}" data-a="mode" data-v="q">SESSION 2 · 참가자 의견</button></div>
+  <h2>송출 화면</h2>
+  <div class="row"><button class="sb${live("title")}" data-a="scene" data-v="title">① 타이틀</button><button class="sb${live("stat")}" data-a="scene" data-v="stat">② 집계</button><button class="sb${live("rep")}" data-a="scene" data-v="rep"${ST.rep?"":" disabled"}>③ 대표 질문</button></div>
+  <div class="row"><label><input type="checkbox" data-a="showCount"${ST.showCount?" checked":""}> 건수 표시</label><label style="margin-left:10px"><input type="checkbox" data-a="showCloud"${ST.showCloud?" checked":""}> 워드클라우드</label></div>
+  <div class="row"><button class="sb" data-a="refresh">데이터 새로고침</button><button class="sb" data-a="png">현재 화면 PNG 저장</button><button class="sb" data-a="open">송출 창 열기</button></div>
+  <p class="note">송출 창(전체화면)은 이 화면과 자동으로 같이 바뀝니다. 장애 대비용으로 집계·대표 질문 화면을 PNG로 미리 저장해 두세요.</p>
+  <h2>접수 목록 (${items(m).length}/${all.length}건 반영)</h2>
+  <p class="note">체크 해제 = 집계에서 제외(테스트·중복). ${m==="o"?"분야는 내용으로 자동 추정 — 확인 후 고쳐 주세요.":"분야는 참가자가 고른 질문 분야."} 「대표 질문」 버튼 → ③ 화면에 올라갈 문구를 다듬을 수 있습니다.</p>
+  <div id="list">${all.slice().reverse().map(x=>{const on=!(ST.excl[x.k]??JUNK(x.text));const tp=topicOf(m,x);
+    return `<div class="it${on?"":" off"}"><input type="checkbox" data-a="inc" data-k="${x.k}"${on?" checked":""}><div><div class="tx"><span class="no">${x.no}</span> ${esc(x.text.slice(0,140))}${x.text.length>140?"…":""}</div>
+    <div class="mt"><select data-a="tag" data-k="${x.k}">${(TOPICS.includes(tp)?TOPICS:[tp,...TOPICS]).map(t=>`<option${t===tp?" selected":""}>${esc(t)}</option>`).join("")}</select>
+    <span class="note">${esc(x.who)} · ${x.mode==="answer"?"답변 희망":"의견만"}</span><button data-a="pick" data-k="${x.k}">대표 질문</button></div></div></div>`}).join("")||'<p class="note" style="padding:10px">아직 없습니다</p>'}</div>
+  ${ST.rep?`<h2>③ 대표 질문 문구</h2>
+  <div class="row"><input type="text" id="rLabel" value="${esc(ST.rep.label)}" style="flex:1;font:inherit;padding:6px;border:1px solid #d5d9e8;border-radius:6px"></div>
+  <div class="row"><input type="text" id="rTitle" value="${esc(ST.rep.title)}" placeholder="예) 1순위 분야 · 관광교통·접근성" style="flex:1;font:inherit;padding:6px;border:1px solid #d5d9e8;border-radius:6px"></div>
+  <textarea id="rText" rows="5">${esc(ST.rep.text)}</textarea>
+  <div class="row" style="margin-top:6px"><input type="text" id="rMetaI" value="${esc(ST.rep.meta)}" style="flex:1;font:inherit;padding:6px;border:1px solid #d5d9e8;border-radius:6px"><button class="sb on" data-a="repSave">문구 적용</button></div>
+  <p class="note">원문이 길면 요지로 줄여 주세요(3~4줄 권장). 개인정보(이름·연락처)는 넣지 않습니다.</p>`:""}
+  <h2>워드클라우드 제외 낱말</h2>
+  <textarea id="stop" rows="3">${esc(ST.stop)}</textarea>
+  <div class="row" style="margin-top:6px"><button class="sb" data-a="stopSave">제외 낱말 적용</button><button class="sb" data-a="stopReset">기본값</button></div>`;
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||!CTL||b.tagName==="INPUT"||b.tagName==="SELECT")return;const a=b.dataset.a;
+  if(a==="mode"){ST.mode=b.dataset.v;ST.rep=null}
+  else if(a==="scene"){ST.scene=b.dataset.v}
+  else if(a==="refresh"){load().catch(err=>alert("불러오지 못했습니다: "+err.message));return}
+  else if(a==="open"){open(location.pathname,"thboard","width=1280,height=720");return}
+  else if(a==="png"){png();return}
+  else if(a==="pick"){const x=DATA[ST.mode].find(i=>i.k===b.dataset.k);const L=LBL[ST.mode];const rank=topRank(x);
+    ST.rep={k:x.k,label:L.pill,title:(rank?rank+"순위 분야 · ":"")+topicOf(ST.mode,x),text:x.text.trim().slice(0,220),meta:ST.mode==="o"?"사전 공개 접수 의견":"참가자 사전 질문"}}
+  else if(a==="repSave"){Object.assign(ST.rep,{label:$("rLabel").value,title:$("rTitle").value,text:$("rText").value,meta:$("rMetaI").value})}
+  else if(a==="stopSave"){ST.stop=$("stop").value}
+  else if(a==="stopReset"){ST.stop=DEF_STOP}
+  else return;
+  save();render()});
+document.addEventListener("change",e=>{const el=e.target;if(!CTL||!el.dataset.a)return;const a=el.dataset.a;
+  if(a==="inc")ST.excl[el.dataset.k]=!el.checked;else if(a==="tag")ST.tags[el.dataset.k]=el.value;else if(a==="showCount")ST.showCount=el.checked;else if(a==="showCloud")ST.showCloud=el.checked;else return;
+  save();render(true)});
+function topRank(x){const m=ST.mode,cnt={};items(m).forEach(i=>{const t=topicOf(m,i);cnt[t]=(cnt[t]||0)+1});const order=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(a=>a[0]);const r=order.indexOf(topicOf(m,x));return r>=0&&r<3?r+1:0}
+async function png(){
+  const st=$("stage"),tf=st.style.transform;st.style.transform="none";
+  try{const c=await html2canvas(st,{width:1920,height:1080,scale:1,backgroundColor:null,useCORS:true});const a=document.createElement("a");a.href=c.toDataURL("image/png");a.download=`타운홀_${ST.mode==="o"?"S1공개의견":"S2참가자의견"}_${ST.scene}_${new Date().toTimeString().slice(0,5).replace(":","")}.png`;a.click()}
+  finally{st.style.transform=tf}
+}
+/* ─ 동기화 ─ */
+function sync(){const n=JSON.parse(localStorage.getItem("th-board")||"{}");if(n.ver&&n.ver!==ST.ver){ST=Object.assign({},DEF,n);render()}}
+addEventListener("storage",e=>{if(e.key==="th-board")sync()});if(bc)bc.onmessage=sync;
+/* ─ 시작 ─ */
+async function start(){
+  try{await load();localStorage.setItem("th-board-pin",PIN);$("login").style.display="none";setInterval(()=>load().catch(()=>{}),20000)}
+  catch(e){localStorage.removeItem("th-board-pin");$("login").style.display="flex";$("lerr").textContent=/forbidden/.test(e.message)?"비밀번호가 맞지 않습니다.":"불러오지 못했습니다."}
+}
+$("bPin").onclick=()=>{PIN=$("pin").value.trim();if(PIN)start()};$("pin").onkeydown=e=>{if(e.key==="Enter")$("bPin").click()};
+if(CTL){document.body.classList.add("ctl");$("hint").textContent="미리보기 · 송출 창은 「송출 창 열기」로 띄운 뒤 LED/중계 모니터로 옮겨 F11(전체화면)"}
+else{$("wrap").style.display="block";$("panel").remove();$("hint").remove();$("prevBox").style.cssText="position:static;width:auto;aspect-ratio:auto;background:none"}
+fit();document.fonts.load('800 40px P').finally(()=>{fit();if(PIN)start();else $("login").style.display="flex"});
+</script>
+</body>
+</html>
